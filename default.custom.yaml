@@ -8,7 +8,11 @@ patch:
   key_binder:
     bindings:
       - { when: always, accept: "Control+space", toggle: ascii_mode }
-      - { when: always, accept: "Control+Shift+space", toggle: ascii_mode }
+      - { when: has_menu, accept: minus, send: Page_Up } # 按 - 上翻页
+      - { when: has_menu, accept: equal, send: Page_Down } # 按 = 下翻页
+      - { when: has_menu, accept: bracketleft, send: Page_Up } # 按 [ 上翻页
+      - { when: has_menu, accept: bracketright, send: Page_Down } # 按 ] 下翻页
+      # - { when: composing, accept: "Control+Shift+space", toggle: ascii_mode }
   # 中西文切换
   #
   # 【good_old_caps_lock】 CapsLock 切换到大写或切换中英。
